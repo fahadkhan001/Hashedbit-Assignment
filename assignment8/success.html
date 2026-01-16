@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Successful</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="success-container">
+  <h1>🎉 Seat Booked Successfully!</h1>
+
+  <div class="success-card">
+    <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Mobile:</strong> <span id="mobile"></span></p>
+  </div>
+
+  <a href="index.html">
+    <button class="home-btn">Go Back to Movies</button>
+  </a>
+</div>
+
+<script>
+  // Function to generate random booking ID
+  function generateBookingId() {
+    return "BK-" + Math.random().toString(36).substr(2, 6).toUpperCase();
+  }
+
+  // Set booking ID
+  document.getElementById("bookingId").innerText = generateBookingId();
+
+  // Fetch booking data
+  document.getElementById("name").innerText =
+    localStorage.getItem("name") || "N/A";
+
+  document.getElementById("email").innerText =
+    localStorage.getItem("email") || "N/A";
+
+  document.getElementById("mobile").innerText =
+    localStorage.getItem("mobile") || "N/A";
+</script>
+
+</body>
+</html>

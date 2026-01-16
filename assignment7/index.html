@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IPL 2022 Points Table</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: white;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #0a3d62;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>IPL 2022 Points Table (Sorted by NRR - Ascending)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th>Matches</th>
+        <th>Won</th>
+        <th>Lost</th>
+        <th>Points</th>
+        <th>NRR</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Data will be inserted here -->
+    </tbody>
+  </table>
+
+  <script>
+    const apiURL = "https://my-json-server.typicode.com/FreSauce/json-ipl/data";
+
+    fetch(apiURL)
+      .then(response => response.json())
+      .then(data => {
+
+        // Sort data by NRR in ascending order
+        data.sort((a, b) => a.NRR - b.NRR);
+
+        const tableBody = document.getElementById("tableBody");
+
+        data.forEach(team => {
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+            <td>${team.Team}</td>
+            <td>${team.Matches}</td>
+            <td>${team.Won}</td>
+            <td>${team.Lost}</td>
+            <td>${team.Points}</td>
+            <td>${team.NRR}</td>
+          `;
+
+          tableBody.appendChild(row);
+        });
+      })
+      .catch(error => {
+        console.error("Error fetching IPL data:", error);
+      });
+  </script>
+
+</body>
+</html>
